@@ -645,16 +645,20 @@ async function confirmar() {
     </v-row>
 
     <v-card>
-      <v-card-item>
-        <v-card-title>Productos</v-card-title>
-        <v-card-subtitle>Estos productos viven en la tienda de WooCommerce.</v-card-subtitle>
-        <template #append>
-          <div class="d-flex flex-wrap justify-end ga-2">
-            <v-btn variant="tonal" prepend-icon="mdi-auto-fix" @click="abrirAi">Crear producto con AI</v-btn>
-            <v-btn color="primary" prepend-icon="mdi-plus" @click="abrir">Agregar</v-btn>
-          </div>
-        </template>
-      </v-card-item>
+      <div class="d-flex flex-column flex-sm-row justify-space-between align-start align-sm-center pa-4 pb-2 ga-3">
+        <div>
+          <v-card-title class="pa-0 text-h6 font-weight-bold">Productos</v-card-title>
+          <v-card-subtitle class="pa-0 mt-1">Estos productos viven en la tienda de WooCommerce.</v-card-subtitle>
+        </div>
+        <div class="d-flex flex-wrap ga-2 w-100 w-sm-auto justify-start justify-sm-end">
+          <v-btn variant="tonal" prepend-icon="mdi-auto-fix" @click="abrirAi" class="flex-grow-1 flex-sm-grow-0">
+            Crear producto con AI
+          </v-btn>
+          <v-btn color="primary" prepend-icon="mdi-plus" @click="abrir" class="flex-grow-1 flex-sm-grow-0">
+            Agregar
+          </v-btn>
+        </div>
+      </div>
       <v-card-text>
         <v-alert v-if="aviso" type="success" variant="tonal" class="mb-4">{{ aviso }}</v-alert>
         <v-alert v-if="error" type="error" variant="tonal" class="mb-4">{{ error }}</v-alert>
